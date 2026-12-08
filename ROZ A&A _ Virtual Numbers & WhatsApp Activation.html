@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROZ A&A | الأرقام الافتراضية وتفعيل واتساب للأعمال</title>
+  <meta name="description" content="ROZ A&A - حلول احترافية للأرقام الافتراضية وتفعيل واتساب للأعمال والمنصات الرقمية حول العالم بضمان واسترداد فوري." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo (Arabic) & Inter / Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              dark: '#060B12',
+              card: '#0C1522',
+              surface: '#111E30',
+              emerald: '#10B981',
+              neon: '#22C55E',
+              whatsapp: '#25D366',
+              cyan: '#06B6D4',
+              teal: '#14B8A6'
+            }
+          },
+          fontFamily: {
+            arabic: ['Cairo', 'sans-serif'],
+            english: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-delayed': 'float 6s ease-in-out 3s infinite',
+            'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.03)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography Switching */
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+    html[lang="en"] body {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Cyber Grid & Ambient Radial Lighting */
+    .cyber-grid {
+      background-color: #060B12;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.10) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
+
+    /* Glassmorphism Cards */
+    .glass-card {
+      background: rgba(12, 21, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(34, 197, 94, 0.48);
+      box-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.22);
+      transform: translateY(-4px);
+    }
+
+    /* Neon Text Glow */
+    .emerald-glow {
+      text-shadow: 0 0 24px rgba(34, 197, 94, 0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060B12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10B981;
+    }
+  </style>
+</head>
+
+<body class="cyber-grid text-slate-100 antialiased selection:bg-emerald-500 selection:text-slate-950 overflow-x-hidden">
+
+  <!-- ==================== TOAST NOTIFICATION (No alert() used) ==================== -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900/95 border border-emerald-500/50 text-emerald-300 shadow-2xl backdrop-blur-md transition-all duration-300">
+    <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+    </svg>
+    <span id="toast-message" class="text-sm font-semibold"></span>
+  </div>
+
+  <!-- ==================== STICKY HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#060B12]/85 backdrop-blur-xl border-b border-emerald-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo (Custom SVG matching ROZ A&A visual identity) -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-12 h-12 flex items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/10 border border-emerald-400/30 shadow-lg shadow-emerald-500/10 group-hover:border-emerald-400/60 transition">
+            <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22C55E"/>
+                  <stop offset="1" stop-color="#06B6D4"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer WhatsApp-inspired Speech Ring -->
+              <path d="M32 7C18.193 7 7 17.745 7 31C7 35.87 8.51 40.4 11.1 44.18L8.5 54.5L19.25 51.85C23.02 53.86 27.37 55 32 55C45.807 55 57 44.255 57 31C57 17.745 45.807 7 32 7Z" stroke="url(#logoGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Inner Smartphone -->
+              <rect x="22" y="18" width="16" height="26" rx="3.5" fill="#0B131E" stroke="#34D399" stroke-width="2.2"/>
+              <text x="30" y="25.5" text-anchor="middle" fill="#A7F3D0" font-size="5.5" font-weight="bold" font-family="sans-serif">+101</text>
+              <!-- Glowing Checkmark -->
+              <path d="M27 32.5L32.5 38L47 22.5" stroke="#22C55E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-english text-xl sm:text-2xl font-extrabold tracking-tight text-white leading-none">
+              ROZ A<span class="text-emerald-400">&amp;</span>A
+            </span>
+            <span data-i18n="brandSubtitle" class="text-[11px] sm:text-xs font-medium text-emerald-400/90 mt-1">
+              للأرقام الافتراضية وتفعيل واتساب
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+          <a href="#services" data-i18n="navServices" class="hover:text-emerald-400 transition">الباقات والخدمات</a>
+          <a href="#countries" data-i18n="navCountries" class="hover:text-emerald-400 transition">مستكشف الدول</a>
+          <a href="#how-it-works" data-i18n="navSteps" class="hover:text-emerald-400 transition">آلية العمل</a>
+          <a href="#policies" data-i18n="navPolicies" class="hover:text-emerald-400 transition">الضمان والتسعير</a>
+          <a href="#faq" data-i18n="navFaq" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a>
+        </nav>
+
+        <!-- Action Controls: Language Switcher + Direct WhatsApp CTA -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Language Toggle Button -->
+          <button id="lang-toggle" type="button" aria-label="Switch Language"
+            class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 hover:border-emerald-500/40 text-xs sm:text-sm font-bold text-slate-200 transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+            </svg>
+            <span id="lang-label">English</span>
+          </button>
+
+          <!-- Direct WhatsApp Button -->
+          <a href="https://wa.me/962779774942" target="_blank" rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition transform active:scale-95">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            <span data-i18n="navCta">تواصل مباشر</span>
+          </a>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
+            class="lg:hidden p-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 hover:text-emerald-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0A111C] border-b border-emerald-500/20 px-4 pt-3 pb-5 space-y-2">
+      <a href="#services" data-i18n="navServices" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-400">الباقات والخدمات</a>
+      <a href="#countries" data-i18n="navCountries" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-400">مستكشف الدول</a>
+      <a href="#how-it-works" data-i18n="navSteps" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-400">آلية العمل</a>
+      <a href="#policies" data-i18n="navPolicies" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-400">الضمان والتسعير</a>
+      <a href="#faq" data-i18n="navFaq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-emerald-500/10 hover:text-emerald-400">الأسئلة الشائعة</a>
+      <a href="https://wa.me/962779774942" target="_blank" rel="noopener noreferrer"
+        class="mt-2 flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-sm">
+        <span data-i18n="heroPrimaryBtn">استفسر عبر واتساب الآن</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Left / Right Text Content -->
+        <div class="lg:col-span-7 text-center lg:text-start space-y-6">
+          <!-- Scope Pill Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span data-i18n="heroBadge">نخدم عملاءنا حول العالم بلا حدود جغرافية 🌍⚡</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
+            <span data-i18n="heroTitle1">بوابتك الاحترافية لعالم</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-green-300 to-cyan-400 emerald-glow mt-1" data-i18n="heroTitle2">
+              الأرقام الافتراضية وتفعيل واتساب
+            </span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p data-i18n="heroDesc" class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            في منشأة <strong class="text-white">ROZ A&amp;A</strong> نوفر لك أرقاماً افتراضية دولية موثوقة لتفعيل واتساب للأعمال وكافة المنصات الرقمية خلال دقائق، مع استلام فوري لرمز التحقق (OTP) وضمان استرداد كامل في حال وجود أي خطأ من طرفنا.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="https://wa.me/962779774942" target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-400 hover:to-green-400 text-slate-950 font-extrabold text-base shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+              </svg>
+              <span data-i18n="heroPrimaryBtn">استفسر عن الأسعار واطلب رقمك</span>
+            </a>
+
+            <a href="#countries"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-slate-800/70 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/40 text-white font-bold text-base transition">
+              <span data-i18n="heroSecondaryBtn">تصفح الدول المتاحة</span>
+              <svg class="w-4 h-4 text-emerald-400 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust Metrics Bar -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-slate-800/80 max-w-xl mx-auto lg:mx-0">
+            <div>
+              <div class="font-english text-2xl sm:text-3xl font-extrabold text-emerald-400">+100</div>
+              <div data-i18n="statCountries" class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">دولة مدعومة عالمياً</div>
+            </div>
+            <div>
+              <div class="font-english text-2xl sm:text-3xl font-extrabold text-cyan-400">100%</div>
+              <div data-i18n="statGuarantee" class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">ضمان واسترداد فوري</div>
+            </div>
+            <div>
+              <div class="font-english text-2xl sm:text-3xl font-extrabold text-white">USD / SYP</div>
+              <div data-i18n="statCurrency" class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">مرونة العملات المعتمدة</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Interactive Device Showcase -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <!-- Ambient Glow Behind Phone -->
+          <div class="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 via-cyan-500/15 to-transparent blur-3xl rounded-full animate-pulse-glow"></div>
+
+          <!-- Floating Country Badges -->
+          <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-emerald-500/30 shadow-xl absolute -top-4 -start-2 z-20 animate-float">
+            <span class="text-lg">🇺🇸</span>
+            <span class="font-english text-xs font-bold text-white">+1 (USA)</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-cyan-500/30 shadow-xl absolute top-14 -end-4 z-20 animate-float-delayed">
+            <span class="text-lg">🇬🇧</span>
+            <span class="font-english text-xs font-bold text-white">+44 (UK)</span>
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          </div>
+
+          <div class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-emerald-500/30 shadow-xl absolute bottom-12 -start-4 z-20 animate-float-delayed">
+            <span class="text-lg">🇸🇦</span>
+            <span class="font-english text-xs font-bold text-white">+966 (KSA)</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+
+          <!-- Stylized Smartphone Verification Card -->
+          <div class="relative z-10 w-full max-w-sm rounded-[2.2rem] p-3 bg-gradient-to-b from-slate-700/60 to-slate-900/90 border border-emerald-400/30 shadow-2xl">
+            <div class="rounded-[1.75rem] bg-[#09111C] overflow-hidden border border-slate-800">
+              <!-- Mock WhatsApp Business Top Bar -->
+              <div class="bg-gradient-to-r from-emerald-800 to-teal-900 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300 font-english font-extrabold text-xs">
+                    R&amp;A
+                  </div>
+                  <div>
+                    <div class="font-english text-xs font-bold text-white">WhatsApp Business</div>
+                    <div data-i18n="mockupStatus" class="text-[10px] text-emerald-200">تفعيل رسمي فوري</div>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 font-english text-[10px] font-bold">OTP LIVE</span>
+              </div>
+
+              <!-- Mock Verification Body -->
+              <div class="p-6 text-center space-y-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                  <svg class="w-9 h-9 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                  </svg>
+                </div>
+
+                <div>
+                  <div data-i18n="mockupActivated" class="text-sm font-bold text-emerald-400">تم تفعيل الرقم بنجاح ✓</div>
+                  <div class="font-english text-lg font-extrabold text-white mt-1 tracking-wide" dir="ltr">+1 (202) 555-0143</div>
+                </div>
+
+                <!-- Simulated OTP Notification Box -->
+                <div class="p-3.5 rounded-2xl bg-slate-800/70 border border-emerald-500/25 text-start flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0 text-emerald-400 font-bold">
+                    #
+                  </div>
+                  <div class="text-xs">
+                    <div class="font-bold text-white">OTP Verified • 849-210</div>
+                    <div data-i18n="mockupSub" class="text-slate-400 mt-0.5">جاهز للاستخدام التجاري والشخصي فوراً</div>
+                  </div>
+                </div>
+
+                <!-- Guarantee Badge Inside Mockup -->
+                <div class="pt-2 flex items-center justify-center gap-2 text-xs text-cyan-300 font-semibold">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                  </svg>
+                  <span data-i18n="mockupGuarantee">ضمان استرداد 100% عند أي خطأ من طرفنا</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SERVICES / CATALOG PACKAGES SECTION ==================== -->
+  <section id="services" class="py-20 border-t border-slate-800/70 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span data-i18n="servicesTag" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold">
+          كتالوج خدمات ROZ A&amp;A
+        </span>
+        <h2 data-i18n="servicesTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
+          باقات الأرقام الافتراضية وتفعيل الأعمال
+        </h2>
+        <p data-i18n="servicesDesc" class="text-sm sm:text-base text-slate-400">
+          نظراً لتفاوت تكلفة كل دولة ونوع الرقم، يمكنك الاستفسار المباشر عن السعر المحدّث لأي باقة عبر واتساب في ثوانٍ.
+        </p>
+      </div>
+
+      <!-- 4 Catalog Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+        <!-- Package 1: USA & Canada -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">
+                  🇺🇸
+                </div>
+                <div>
+                  <span class="font-english text-xs font-bold text-emerald-400 tracking-wider uppercase">+1 USA &amp; CANADA</span>
+                  <h3 data-i18n="pkg1Title" class="text-xl font-extrabold text-white mt-0.5">أرقام أمريكية وكندية افتراضية</h3>
+                </div>
+              </div>
+              <span data-i18n="pkgPopular" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">
+                الأكثر طلباً
+              </span>
+            </div>
+
+            <p data-i18n="pkg1Desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              الخيار المثالي للتفعيل السريع لواتساب للأعمال والمنصات الرقمية. أرقام مستقرة تمنحك خصوصية كاملة وحضوراً دولياً احترافياً.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg1Feat1">تسليم فوري لرمز التحقق (OTP) دون تأخير</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg1Feat2">تدعم واتساب للأعمال، واتساب العادي، وتيليجرام</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg1Feat3">مناسبة للمتاجر الإلكترونية والتواصل التجاري</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <span data-i18n="priceLabel" class="block text-xs text-slate-400">التسعير حسب الدولة</span>
+              <span data-i18n="currencyBadge" class="text-xs font-bold text-emerald-400">USD $ / SYP</span>
+            </div>
+            <button type="button" onclick="inquireWhatsApp('USA & Canada Virtual Numbers (+1)')"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+              <span data-i18n="inquireBtn">استفسر عن السعر</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 2: European & International -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-2xl">
+                  🇬🇧
+                </div>
+                <div>
+                  <span class="font-english text-xs font-bold text-cyan-400 tracking-wider uppercase">UK • EU • GLOBAL</span>
+                  <h3 data-i18n="pkg2Title" class="text-xl font-extrabold text-white mt-0.5">أرقام أوروبية ودولية للأعمال</h3>
+                </div>
+              </div>
+              <span data-i18n="pkgVerified" class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold shrink-0">
+                موثوقية عالية
+              </span>
+            </div>
+
+            <p data-i18n="pkg2Desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              وسّع نطاق نشاطك التجاري في السوق الأوروبي والعالمي بأرقام رسمية من بريطانيا، ألمانيا، فرنسا، هولندا وعشرات الدول الأخرى.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span data-i18n="pkg2Feat1">أرقام أوروبية عالية الاستقرار للشركات والأعمال</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span data-i18n="pkg2Feat2">خيارات واسعة تشمل (+44, +49, +33, +31) والمزيد</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-cyan-400 font-bold">✓</span>
+                <span data-i18n="pkg2Feat3">حماية خصوصية تامة وتفعيل مباشر وسريع</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <span data-i18n="priceLabel" class="block text-xs text-slate-400">التسعير حسب الدولة</span>
+              <span data-i18n="currencyBadge" class="text-xs font-bold text-cyan-400">USD $ / SYP</span>
+            </div>
+            <button type="button" onclick="inquireWhatsApp('European & International Virtual Numbers (UK/EU)')"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+              <span data-i18n="inquireBtn">استفسر عن السعر</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 3: Arab & Gulf -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-2xl">
+                  🇸🇦
+                </div>
+                <div>
+                  <span class="font-english text-xs font-bold text-emerald-400 tracking-wider uppercase">KSA • UAE • GULF &amp; ARAB</span>
+                  <h3 data-i18n="pkg3Title" class="text-xl font-extrabold text-white mt-0.5">أرقام عربية وخليجية افتراضية</h3>
+                </div>
+              </div>
+              <span data-i18n="pkgLocal" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">
+                حضور إقليمي
+              </span>
+            </div>
+
+            <p data-i18n="pkg3Desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              ابنِ ثقة فورية مع عملائك في الخليج والشرق الأوسط عبر أرقام إقليمية مخصصة لواتساب للأعمال تعزز مصداقية علامتك التجارية.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg3Feat1">تغطية لدول الخليج والمنطقة العربية حسب التوافر</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg3Feat2">رفع معدل استجابة العملاء وثقتهم في المبيعات</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span data-i18n="pkg3Feat3">متابعة فنية لحظية حتى اكتمال تفعيل الحساب</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <span data-i18n="priceLabel" class="block text-xs text-slate-400">التسعير حسب الدولة</span>
+              <span data-i18n="currencyBadge" class="text-xs font-bold text-emerald-400">USD $ / SYP</span>
+            </div>
+            <button type="button" onclick="inquireWhatsApp('Arab & Gulf Virtual Numbers')"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+              <span data-i18n="inquireBtn">استفسر عن السعر</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Package 4: VIP Enterprise & WhatsApp Business Setup -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 end-0 w-32 h-32 bg-emerald-500/10 blur-2xl rounded-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl">
+                  💎
+                </div>
+                <div>
+                  <span class="font-english text-xs font-bold text-amber-300 tracking-wider uppercase">VIP BUSINESS SOLUTIONS</span>
+                  <h3 data-i18n="pkg4Title" class="text-xl font-extrabold text-white mt-0.5">باقة الأعمال والشركات المتكاملة (VIP)</h3>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 font-english text-xs font-bold shrink-0">
+                VIP
+              </span>
+            </div>
+
+            <p data-i18n="pkg4Desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              حلول متكاملة للشركات والمتاجر الكبرى تشمل توفير أرقام مميزة، تهيئة ملف واتساب للأعمال باحترافية، وإرشادات الحماية المتقدمة.
+            </p>
+
+            <ul class="space-y-2.5 text-sm text-slate-300 mb-7">
+              <li class="flex items-center gap-2.5">
+                <span class="text-amber-400 font-bold">✓</span>
+                <span data-i18n="pkg4Feat1">توفير أرقام VIP مميزة ومخصصة للأنشطة التجارية</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-amber-400 font-bold">✓</span>
+                <span data-i18n="pkg4Feat2">مساعدة في إعداد البروفايل التجاري والردود التلقائية</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="text-amber-400 font-bold">✓</span>
+                <span data-i18n="pkg4Feat3">أولوية الدعم الفني وضمان استرداد فوري 100%</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-4">
+            <div>
+              <span data-i18n="priceLabel" class="block text-xs text-slate-400">التسعير حسب الباقة</span>
+              <span data-i18n="currencyBadge" class="text-xs font-bold text-amber-300">USD $ / SYP</span>
+            </div>
+            <button type="button" onclick="inquireWhatsApp('VIP WhatsApp Business & Enterprise Package')"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-green-400 hover:from-emerald-400 hover:to-green-300 text-slate-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+              <span data-i18n="inquireBtn">استفسر عن السعر</span>
+              <svg class="w-4 h-4 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE COUNTRY & PREFIX EXPLORER ==================== -->
+  <section id="countries" class="py-20 bg-[#080F19]/90 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Header -->
+      <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+        <span data-i18n="explorerTag" class="inline-block px-3.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-400 text-xs font-bold">
+          تغطية عالمية شاملة
+        </span>
+        <h2 data-i18n="explorerTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
+          مستكشف الدول والأكواد الدولية المتاحة
+        </h2>
+        <p data-i18n="explorerDesc" class="text-sm sm:text-base text-slate-400">
+          ابحث عن الدولة أو مفتاح الاتصال الدولي واضغط على زر الاستفسار لمعرفة السعر الفوري المتاح لهذا الرقم.
+        </p>
+      </div>
+
+      <!-- Search & Region Filter Controls -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <!-- Search Input -->
+        <div class="relative w-full md:w-80">
+          <input id="country-search" type="text" placeholder="ابحث باسم الدولة أو الكود (+1, +44...)"
+            class="w-full ps-11 pe-4 py-3 rounded-2xl bg-slate-900/90 border border-slate-700 focus:border-emerald-500 focus:outline-none text-sm text-white placeholder-slate-400 transition" />
+          <svg class="w-5 h-5 text-slate-400 absolute top-1/2 -translate-y-1/2 start-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <!-- Region Filter Buttons -->
+        <div id="region-filters" class="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" data-region="all" class="region-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 transition cursor-pointer" data-i18n="filterAll">الكل</button>
+          <button type="button" data-region="americas" class="region-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer" data-i18n="filterAmericas">أمريكا وكندا</button>
+          <button type="button" data-region="europe" class="region-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer" data-i18n="filterEurope">أوروبا</button>
+          <button type="button" data-region="arab" class="region-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer" data-i18n="filterArab">الدول العربية</button>
+          <button type="button" data-region="global" class="region-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800/80 text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer" data-i18n="filterGlobal">دول أخرى</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Countries Grid -->
+      <div id="countries-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+
+      <!-- Custom Country Request Banner -->
+      <div class="mt-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-emerald-950/30 to-slate-900 border border-emerald-500/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-start">
+          <h4 data-i18n="otherCountryTitle" class="text-base font-bold text-white">تبحث عن دولة غير مدرجة في القائمة؟</h4>
+          <p data-i18n="otherCountryDesc" class="text-xs sm:text-sm text-slate-400 mt-1">نغطي أكثر من 100 دولة حول العالم! راسلنا باسم الدولة وسنتحقق من توفرها وسعرها فوراً.</p>
+        </div>
+        <button type="button" onclick="inquireWhatsApp('Custom Country Request / دولة مخصصة')"
+          class="shrink-0 px-5 py-3 rounded-xl bg-slate-800 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/40 font-bold text-sm transition cursor-pointer">
+          <span data-i18n="otherCountryBtn">اطلب دولة مخصصة</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS SECTION ==================== -->
+  <section id="how-it-works" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span data-i18n="stepsTag" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold">
+          سرعة وبساطة تامة
+        </span>
+        <h2 data-i18n="stepsTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
+          كيف تحصل على رقمك وتفعّله في 3 خطوات؟
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center font-english text-xl font-black text-emerald-400 mb-5">
+            01
+          </div>
+          <h3 data-i18n="step1Title" class="text-lg font-extrabold text-white mb-2">اختر الدولة واستفسر عن السعر</h3>
+          <p data-i18n="step1Desc" class="text-sm text-slate-400 leading-relaxed">
+            تواصل معنا عبر واتساب وحدد الدولة والمنصة المطلوبة، وسنزودك بالسعر المحدّث فوراً بالدولار الأمريكي أو ما يعادله بالليرة السورية.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center font-english text-xl font-black text-cyan-400 mb-5">
+            02
+          </div>
+          <h3 data-i18n="step2Title" class="text-lg font-extrabold text-white mb-2">إتمام الدفع وتجهيز الرقم</h3>
+          <p data-i18n="step2Desc" class="text-sm text-slate-400 leading-relaxed">
+            بعد تأكيد الطلب وإرسال إشعار التحويل، يقوم فريقنا بتجهيز الرقم الافتراضي الخاص بك وإرساله إليك خلال لحظات.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card rounded-3xl p-7 relative">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center font-english text-xl font-black text-emerald-400 mb-5">
+            03
+          </div>
+          <h3 data-i18n="step3Title" class="text-lg font-extrabold text-white mb-2">استلام الكود والتفعيل الفوري</h3>
+          <p data-i18n="step3Desc" class="text-sm text-slate-400 leading-relaxed">
+            أدخل الرقم في واتساب للأعمال وسنزودك برمز التحقق (OTP) مباشرة، مع إرشادات تفعيل التحقق بخطوتين لحماية حسابك.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GUARANTEE, REFUND & CURRENCY POLICY SECTION ==================== -->
+  <section id="policies" class="py-20 bg-[#080F19]/90 border-t border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span data-i18n="policyTag" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold">
+          الشفافية والمصداقية أولاً
+        </span>
+        <h2 data-i18n="policyTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
+          سياسة الضمان والتسعير والعملات المعتمدة
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+        <!-- Card 1: Instant Guarantee & Refund Policy -->
+        <div class="rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-emerald-950/40 via-[#0C1522] to-[#0C1522] border border-emerald-500/35 shadow-xl">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center shrink-0">
+              <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">100% PROTECTION</span>
+              <h3 data-i18n="guarTitle" class="text-xl sm:text-2xl font-extrabold text-white">ضمان واسترداد فوري 100%</h3>
+            </div>
+          </div>
+
+          <p data-i18n="guarDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+            نلتزم في <strong class="text-white">ROZ A&amp;A</strong> بمصداقية كاملة تجاه عملائنا؛ في حال حدوث أي خطأ تقني من طرفنا أثناء التفعيل أو عدم وصول رمز التحقق بسبب خلل من جهتنا، يحق للعميل الحصول على <strong class="text-emerald-400">استرداد فوري وكامل للمبلغ</strong> أو استبدال الرقم فوراً دون أي تعقيدات.
+          </p>
+
+          <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/20 flex items-center gap-3 text-xs sm:text-sm text-emerald-300 font-semibold">
+            <span>🛡️</span>
+            <span data-i18n="guarNote">حقك محفوظ بالكامل — متابعة مباشرة من فريق الدعم حتى نجاح التفعيل.</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Dual Currency & Dynamic Pricing Policy -->
+        <div class="rounded-3xl p-7 sm:p-9 bg-gradient-to-br from-cyan-950/35 via-[#0C1522] to-[#0C1522] border border-cyan-500/35 shadow-xl">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center shrink-0">
+              <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider">USD $ &amp; SYP</span>
+              <h3 data-i18n="currTitle" class="text-xl sm:text-2xl font-extrabold text-white">آلية التسعير والعملات المعتمدة</h3>
+            </div>
+          </div>
+
+          <p data-i18n="currDesc" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-5">
+            تختلف أسعار الأرقام الافتراضية بناءً على الدولة والمنصة المطلوبة، ويتم التعامل حصراً بعملة <strong class="text-white">الدولار الأمريكي (USD)</strong> أو <strong class="text-white">الليرة السورية (SYP)</strong> بما يتناسب مع سعر الصرف في السوق الموازية (السوق السوداء) وقت إتمام الطلب، ويُحدَّد السعر النهائي حصراً من قِبل مزود الخدمة.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-cyan-500/30 text-xs font-bold text-cyan-300">
+              💵 <span data-i18n="currUsd">الدولار الأمريكي (USD)</span>
+            </span>
+            <span class="px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+              💱 <span data-i18n="currSyp">الليرة السورية (وفق سعر الصرف وقت الطلب)</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ ACCORDION SECTION ==================== -->
+  <section id="faq" class="py-20 border-t border-slate-800/70">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 space-y-3">
+        <span data-i18n="faqTag" class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold">
+          إجابات واضحة
+        </span>
+        <h2 data-i18n="faqTitle" class="text-2xl sm:text-4xl font-extrabold text-white">
+          الأسئلة الشائعة
+        </h2>
+      </div>
+
+      <div class="space-y-4" id="faq-container">
+        <!-- FAQ Item 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-start flex items-center justify-between gap-4 cursor-pointer">
+            <span data-i18n="faq1Q" class="text-base font-bold text-white">لماذا لا تُعرض أسعار ثابتة للأرقام على الموقع؟</span>
+            <svg class="w-5 h-5 text-emerald-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            <p data-i18n="faq1A">تتغير أسعار الأرقام الافتراضية بشكل دوري بحسب الدولة، نوع الباقة، وحالة التوافر اللحظية على المزودات العالمية. لذلك نوفر خيار "استفسر عن السعر" لنعطيك أدق وأفضل سعر متاح لحظة طلبك.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-start flex items-center justify-between gap-4 cursor-pointer">
+            <span data-i18n="faq2Q" class="text-base font-bold text-white">ما هي العملات التي يمكنني الدفع بها؟</span>
+            <svg class="w-5 h-5 text-emerald-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            <p data-i18n="faq2A">نقبل الدفع حصراً بالدولار الأمريكي (USD) أو بالليرة السورية (SYP) محسوبةً وفق سعر الصرف الرائج في السوق الموازية (السوق السوداء) وقت إتمام الطلب، ويتم تحديد السعر النهائي حصراً من قِبل مزود الخدمة.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-start flex items-center justify-between gap-4 cursor-pointer">
+            <span data-i18n="faq3Q" class="text-base font-bold text-white">ماذا يحدث إذا لم يصل كود التفعيل أو حدث خطأ؟</span>
+            <svg class="w-5 h-5 text-emerald-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            <p data-i18n="faq3A">نقدم ضماناً واسترداداً فورياً بنسبة 100% في حال كان الخطأ أو العطل التقني صادراً من طرفنا، أو يتم استبدال الرقم فوراً برقم آخر يعمل بنجاح حسب رغبتك.</p>
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-start flex items-center justify-between gap-4 cursor-pointer">
+            <span data-i18n="faq4Q" class="text-base font-bold text-white">هل تعمل الأرقام على تطبيق واتساب للأعمال (WhatsApp Business)؟</span>
+            <svg class="w-5 h-5 text-emerald-400 transition-transform duration-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/60 pt-3">
+            <p data-i18n="faq4A">نعم بالتأكيد، جميع أرقامنا مهيأة لتفعيل واتساب للأعمال (WhatsApp Business) وواتساب القياسي، بالإضافة إلى إمكانية توفير أرقام لمختلف المنصات الرقمية الأخرى.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#04080E] border-t border-emerald-500/15 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-slate-800/80">
+
+        <!-- Column 1: Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="font-english text-2xl font-extrabold text-white">ROZ A<span class="text-emerald-400">&amp;</span>A</span>
+            <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-english text-xs font-bold">OFFICIAL</span>
+          </div>
+          <p data-i18n="footerDesc" class="text-sm text-slate-400 leading-relaxed">
+            منشأة متخصصة في توفير الأرقام الافتراضية الدولية وتفعيل حسابات واتساب للأعمال والمنصات الرقمية لعملائنا في مختلف أنحاء العالم بسرعة وأمان.
+          </p>
+        </div>
+
+        <!-- Column 2: Quick Links -->
+        <div class="space-y-3">
+          <h4 data-i18n="footerLinksTitle" class="text-sm font-bold text-white uppercase tracking-wider">روابط سريعة</h4>
+          <ul class="space-y-2 text-sm text-slate-400">
+            <li><a href="#services" data-i18n="navServices" class="hover:text-emerald-400 transition">الباقات والخدمات</a></li>
+            <li><a href="#countries" data-i18n="navCountries" class="hover:text-emerald-400 transition">مستكشف الدول</a></li>
+            <li><a href="#policies" data-i18n="navPolicies" class="hover:text-emerald-400 transition">الضمان والتسعير</a></li>
+            <li><a href="#faq" data-i18n="navFaq" class="hover:text-emerald-400 transition">الأسئلة الشائعة</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Location (Amman, Jordan + Email + WhatsApp) -->
+        <div class="space-y-3">
+          <h4 data-i18n="footerContactTitle" class="text-sm font-bold text-white uppercase tracking-wider">معلومات التواصل</h4>
+
+          <!-- Location: Amman, Jordan only -->
+          <div class="flex items-center gap-3 text-sm text-slate-300">
+            <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-emerald-400 shrink-0">
+              📍
+            </span>
+            <span data-i18n="locationText">عمّان، الأردن</span>
+          </div>
+
+          <!-- Official Support Email with Copy Action -->
+          <div class="flex items-center gap-2 text-sm text-slate-300">
+            <span class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 shrink-0">
+              ✉️
+            </span>
+            <a href="mailto:roz.aa.support@gmail.com" class="font-english hover:text-emerald-400 transition truncate">
+              roz.aa.support@gmail.com
+            </a>
+            <button type="button" onclick="copyEmail()" title="Copy Email"
+              class="p-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-slate-400 hover:text-emerald-400 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- WhatsApp Direct Link -->
+          <div class="pt-2">
+            <a href="https://wa.me/962779774942" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 border border-emerald-500/35 text-xs sm:text-sm font-bold transition">
+              <span>WhatsApp Business</span>
+              <span class="font-english" dir="ltr">+962 77 977 4942</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p class="font-english">© 2026 ROZ A&amp;A • Virtual Numbers &amp; WhatsApp Activation. All Rights Reserved.</p>
+        <p data-i18n="footerShowcaseNote">موقع تعريفي لعرض الخدمات والاستفسار المباشر</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP ACTION BUTTON ==================== -->
+  <a href="https://wa.me/962779774942" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
+    class="fixed bottom-6 end-6 z-40 flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 font-extrabold text-sm shadow-2xl shadow-emerald-500/40 transition transform hover:scale-105">
+    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span class="hidden sm:inline" data-i18n="floatingWa">استفسر الآن</span>
+  </a>
+
+  <!-- ==================== JAVASCRIPT LOGIC (BILINGUAL, EXPLORER, WHATSAPP) ==================== -->
+  <script>
+    // Base WhatsApp URL provided by the user
+    const WHATSAPP_BASE_URL = "https://wa.me/962779774942";
+
+    // Current Language State ('ar' default)
+    let currentLang = 'ar';
+    let currentRegion = 'all';
+
+    // Countries Dataset for the Interactive Explorer
+    const countriesData = [
+      { flag: '🇺🇸', nameAr: 'الولايات المتحدة الأمريكية', nameEn: 'United States', code: '+1', region: 'americas' },
+      { flag: '🇨🇦', nameAr: 'كندا', nameEn: 'Canada', code: '+1', region: 'americas' },
+      { flag: '🇬🇧', nameAr: 'المملكة المتحدة (بريطانيا)', nameEn: 'United Kingdom', code: '+44', region: 'europe' },
+      { flag: '🇩🇪', nameAr: 'ألمانيا', nameEn: 'Germany', code: '+49', region: 'europe' },
+      { flag: '🇫🇷', nameAr: 'فرنسا', nameEn: 'France', code: '+33', region: 'europe' },
+      { flag: '🇳🇱', nameAr: 'هولندا', nameEn: 'Netherlands', code: '+31', region: 'europe' },
+      { flag: '🇪🇸', nameAr: 'إسبانيا', nameEn: 'Spain', code: '+34', region: 'europe' },
+      { flag: '🇮🇹', nameAr: 'إيطاليا', nameEn: 'Italy', code: '+39', region: 'europe' },
+      { flag: '🇸🇪', nameAr: 'السويد', nameEn: 'Sweden', code: '+46', region: 'europe' },
+      { flag: '🇸🇦', nameAr: 'المملكة العربية السعودية', nameEn: 'Saudi Arabia', code: '+966', region: 'arab' },
+      { flag: '🇦🇪', nameAr: 'الإمارات العربية المتحدة', nameEn: 'United Arab Emirates', code: '+971', region: 'arab' },
+      { flag: '🇶🇦', nameAr: 'قطر', nameEn: 'Qatar', code: '+974', region: 'arab' },
+      { flag: '🇰🇼', nameAr: 'الكويت', nameEn: 'Kuwait', code: '+965', region: 'arab' },
+      { flag: '🇯🇴', nameAr: 'الأردن', nameEn: 'Jordan', code: '+962', region: 'arab' },
+      { flag: '🇪🇬', nameAr: 'مصر', nameEn: 'Egypt', code: '+20', region: 'arab' },
+      { flag: '🇹🇷', nameAr: 'تركيا', nameEn: 'Turkey', code: '+90', region: 'global' },
+      { flag: '🇲🇾', nameAr: 'ماليزيا', nameEn: 'Malaysia', code: '+60', region: 'global' },
+      { flag: '🇮🇩', nameAr: 'إندونيسيا', nameEn: 'Indonesia', code: '+62', region: 'global' },
+      { flag: '🇧🇷', nameAr: 'البرازيل', nameEn: 'Brazil', code: '+55', region: 'americas' },
+      { flag: '🇦🇺', nameAr: 'أستراليا', nameEn: 'Australia', code: '+61', region: 'global' }
+    ];
+
+    // Complete Bilingual Dictionary (AR / EN)
+    const translations = {
+      ar: {
+        brandSubtitle: "للأرقام الافتراضية وتفعيل واتساب",
+        navServices: "الباقات والخدمات",
+        navCountries: "مستكشف الدول",
+        navSteps: "آلية العمل",
+        navPolicies: "الضمان والتسعير",
+        navFaq: "الأسئلة الشائعة",
+        navCta: "تواصل مباشر",
+        heroBadge: "نخدم عملاءنا حول العالم بلا حدود جغرافية 🌍⚡",
+        heroTitle1: "بوابتك الاحترافية لعالم",
+        heroTitle2: "الأرقام الافتراضية وتفعيل واتساب",
+        heroDesc: "في منشأة ROZ A&A نوفر لك أرقاماً افتراضية دولية موثوقة لتفعيل واتساب للأعمال وكافة المنصات الرقمية خلال دقائق، مع استلام فوري لرمز التحقق (OTP) وضمان استرداد كامل في حال وجود أي خطأ من طرفنا.",
+        heroPrimaryBtn: "استفسر عن الأسعار واطلب رقمك",
+        heroSecondaryBtn: "تصفح الدول المتاحة",
+        statCountries: "دولة مدعومة عالمياً",
+        statGuarantee: "ضمان واسترداد فوري",
+        statCurrency: "مرونة العملات المعتمدة",
+        mockupStatus: "تفعيل رسمي فوري",
+        mockupActivated: "تم تفعيل الرقم بنجاح ✓",
+        mockupSub: "جاهز للاستخدام التجاري والشخصي فوراً",
+        mockupGuarantee: "ضمان استرداد 100% عند أي خطأ من طرفنا",
+        servicesTag: "كتالوج خدمات ROZ A&A",
+        servicesTitle: "باقات الأرقام الافتراضية وتفعيل الأعمال",
+        servicesDesc: "نظراً لتفاوت تكلفة كل دولة ونوع الرقم، يمكنك الاستفسار المباشر عن السعر المحدّث لأي باقة عبر واتساب في ثوانٍ.",
+        pkgPopular: "الأكثر طلباً",
+        pkgVerified: "موثوقية عالية",
+        pkgLocal: "حضور إقليمي",
+        pkg1Title: "أرقام أمريكية وكندية افتراضية",
+        pkg1Desc: "الخيار المثالي للتفعيل السريع لواتساب للأعمال والمنصات الرقمية. أرقام مستقرة تمنحك خصوصية كاملة وحضوراً دولياً احترافياً.",
+        pkg1Feat1: "تسليم فوري لرمز التحقق (OTP) دون تأخير",
+        pkg1Feat2: "تدعم واتساب للأعمال، واتساب العادي، وتيليجرام",
+        pkg1Feat3: "مناسبة للمتاجر الإلكترونية والتواصل التجاري",
+        pkg2Title: "أرقام أوروبية ودولية للأعمال",
+        pkg2Desc: "وسّع نطاق نشاطك التجاري في السوق الأوروبي والعالمي بأرقام رسمية من بريطانيا، ألمانيا، فرنسا، هولندا وعشرات الدول الأخرى.",
+        pkg2Feat1: "أرقام أوروبية عالية الاستقرار للشركات والأعمال",
+        pkg2Feat2: "خيارات واسعة تشمل (+44, +49, +33, +31) والمزيد",
+        pkg2Feat3: "حماية خصوصية تامة وتفعيل مباشر وسريع",
+        pkg3Title: "أرقام عربية وخليجية افتراضية",
+        pkg3Desc: "ابنِ ثقة فورية مع عملائك في الخليج والشرق الأوسط عبر أرقام إقليمية مخصصة لواتساب للأعمال تعزز مصداقية علامتك التجارية.",
+        pkg3Feat1: "تغطية لدول الخليج والمنطقة العربية حسب التوافر",
+        pkg3Feat2: "رفع معدل استجابة العملاء وثقتهم في المبيعات",
+        pkg3Feat3: "متابعة فنية لحظية حتى اكتمال تفعيل الحساب",
+        pkg4Title: "باقة الأعمال والشركات المتكاملة (VIP)",
+        pkg4Desc: "حلول متكاملة للشركات والمتاجر الكبرى تشمل توفير أرقام مميزة، تهيئة ملف واتساب للأعمال باحترافية، وإرشادات الحماية المتقدمة.",
+        pkg4Feat1: "توفير أرقام VIP مميزة ومخصصة للأنشطة التجارية",
+        pkg4Feat2: "مساعدة في إعداد البروفايل التجاري والردود التلقائية",
+        pkg4Feat3: "أولوية الدعم الفني وضمان استرداد فوري 100%",
+        priceLabel: "التسعير حسب الدولة",
+        currencyBadge: "USD $ / SYP",
+        inquireBtn: "استفسر عن السعر",
+        explorerTag: "تغطية عالمية شاملة",
+        explorerTitle: "مستكشف الدول والأكواد الدولية المتاحة",
+        explorerDesc: "ابحث عن الدولة أو مفتاح الاتصال الدولي واضغط على زر الاستفسار لمعرفة السعر الفوري المتاح لهذا الرقم.",
+        searchPlaceholder: "ابحث باسم الدولة أو الكود (+1, +44...)",
+        filterAll: "الكل",
+        filterAmericas: "أمريكا وكندا",
+        filterEurope: "أوروبا",
+        filterArab: "الدول العربية",
+        filterGlobal: "دول أخرى",
+        otherCountryTitle: "تبحث عن دولة غير مدرجة في القائمة؟",
+        otherCountryDesc: "نغطي أكثر من 100 دولة حول العالم! راسلنا باسم الدولة وسنتحقق من توفرها وسعرها فوراً.",
+        otherCountryBtn: "اطلب دولة مخصصة",
+        stepsTag: "سرعة وبساطة تامة",
+        stepsTitle: "كيف تحصل على رقمك وتفعّله في 3 خطوات؟",
+        step1Title: "اختر الدولة واستفسر عن السعر",
+        step1Desc: "تواصل معنا عبر واتساب وحدد الدولة والمنصة المطلوبة، وسنزودك بالسعر المحدّث فوراً بالدولار الأمريكي أو ما يعادله بالليرة السورية.",
+        step2Title: "إتمام الدفع وتجهيز الرقم",
+        step2Desc: "بعد تأكيد الطلب وإرسال إشعار التحويل، يقوم فريقنا بتجهيز الرقم الافتراضي الخاص بك وإرساله إليك خلال لحظات.",
+        step3Title: "استلام الكود والتفعيل الفوري",
+        step3Desc: "أدخل الرقم في واتساب للأعمال وسنزودك برمز التحقق (OTP) مباشرة، مع إرشادات تفعيل التحقق بخطوتين لحماية حسابك.",
+        policyTag: "الشفافية والمصداقية أولاً",
+        policyTitle: "سياسة الضمان والتسعير والعملات المعتمدة",
+        guarTitle: "ضمان واسترداد فوري 100%",
+        guarDesc: "نلتزم في ROZ A&A بمصداقية كاملة تجاه عملائنا؛ في حال حدوث أي خطأ تقني من طرفنا أثناء التفعيل أو عدم وصول رمز التحقق بسبب خلل من جهتنا، يحق للعميل الحصول على استرداد فوري وكامل للمبلغ أو استبدال الرقم فوراً دون أي تعقيدات.",
+        guarNote: "حقك محفوظ بالكامل — متابعة مباشرة من فريق الدعم حتى نجاح التفعيل.",
+        currTitle: "آلية التسعير والعملات المعتمدة",
+        currDesc: "تختلف أسعار الأرقام الافتراضية بناءً على الدولة والمنصة المطلوبة، ويتم التعامل حصراً بعملة الدولار الأمريكي (USD) أو الليرة السورية (SYP) بما يتناسب مع سعر الصرف في السوق الموازية (السوق السوداء) وقت إتمام الطلب، ويُحدَّد السعر النهائي حصراً من قِبل مزود الخدمة.",
+        currUsd: "الدولار الأمريكي (USD)",
+        currSyp: "الليرة السورية (وفق سعر الصرف وقت الطلب)",
+        faqTag: "إجابات واضحة",
+        faqTitle: "الأسئلة الشائعة",
+        faq1Q: "لماذا لا تُعرض أسعار ثابتة للأرقام على الموقع؟",
+        faq1A: "تتغير أسعار الأرقام الافتراضية بشكل دوري بحسب الدولة، نوع الباقة، وحالة التوافر اللحظية على المزودات العالمية. لذلك نوفر خيار \"استفسر عن السعر\" لنعطيك أدق وأفضل سعر متاح لحظة طلبك.",
+        faq2Q: "ما هي العملات التي يمكنني الدفع بها؟",
+        faq2A: "نقبل الدفع حصراً بالدولار الأمريكي (USD) أو بالليرة السورية (SYP) محسوبةً وفق سعر الصرف الرائج في السوق الموازية (السوق السوداء) وقت إتمام الطلب، ويتم تحديد السعر النهائي حصراً من قِبل مزود الخدمة.",
+        faq3Q: "ماذا يحدث إذا لم يصل كود التفعيل أو حدث خطأ؟",
+        faq3A: "نقدم ضماناً واسترداداً فورياً بنسبة 100% في حال كان الخطأ أو العطل التقني صادراً من طرفنا، أو يتم استبدال الرقم فوراً برقم آخر يعمل بنجاح حسب رغبتك.",
+        faq4Q: "هل تعمل الأرقام على تطبيق واتساب للأعمال (WhatsApp Business)؟",
+        faq4A: "نعم بالتأكيد، جميع أرقامنا مهيأة لتفعيل واتساب للأعمال (WhatsApp Business) وواتساب القياسي، بالإضافة إلى إمكانية توفير أرقام لمختلف المنصات الرقمية الأخرى.",
+        footerDesc: "منشأة متخصصة في توفير الأرقام الافتراضية الدولية وتفعيل حسابات واتساب للأعمال والمنصات الرقمية لعملائنا في مختلف أنحاء العالم بسرعة وأمان.",
+        footerLinksTitle: "روابط سريعة",
+        footerContactTitle: "معلومات التواصل",
+        locationText: "عمّان، الأردن",
+        footerShowcaseNote: "موقع تعريفي لعرض الخدمات والاستفسار المباشر",
+        floatingWa: "استفسر الآن",
+        cardAvail: "متاح للتفعيل",
+        noResults: "لم يتم العثور على دولة مطابقة لبحثك. يمكنك طلبها مباشرة عبر واتساب.",
+        copiedMsg: "تم نسخ البريد الإلكتروني بنجاح!"
+      },
+      en: {
+        brandSubtitle: "Virtual Numbers & WhatsApp Activation",
+        navServices: "Packages",
+        navCountries: "Countries Explorer",
+        navSteps: "How It Works",
+        navPolicies: "Guarantee & Pricing",
+        navFaq: "FAQ",
+        navCta: "Direct Chat",
+        heroBadge: "Serving Clients Worldwide • Borderless Digital Service 🌍⚡",
+        heroTitle1: "Your Professional Gateway to",
+        heroTitle2: "Virtual Numbers & WhatsApp Activation",
+        heroDesc: "At ROZ A&A, we provide reliable international virtual numbers to activate WhatsApp Business and digital platforms within minutes—with instant OTP delivery and a 100% immediate refund guarantee if any error occurs on our side.",
+        heroPrimaryBtn: "Inquire About Prices & Order",
+        heroSecondaryBtn: "Browse Available Countries",
+        statCountries: "Countries Supported",
+        statGuarantee: "Instant Error Refund",
+        statCurrency: "Accepted Currencies",
+        mockupStatus: "Instant Official Activation",
+        mockupActivated: "Number Activated Successfully ✓",
+        mockupSub: "Ready for Business & Personal Use",
+        mockupGuarantee: "100% Instant Refund if Error is on Our Side",
+        servicesTag: "ROZ A&A Service Catalog",
+        servicesTitle: "Virtual Numbers & Business Activation Packages",
+        servicesDesc: "Because pricing varies by country and number type, click 'Inquire About Price' on any package to get the exact live rate via WhatsApp.",
+        pkgPopular: "Most Popular",
+        pkgVerified: "High Reliability",
+        pkgLocal: "Regional Presence",
+        pkg1Title: "USA & Canada Virtual Numbers",
+        pkg1Desc: "The top choice for fast activation of WhatsApp Business and digital platforms. Stable numbers giving you full privacy and a global presence.",
+        pkg1Feat1: "Instant OTP verification code delivery with zero delay",
+        pkg1Feat2: "Supports WhatsApp Business, WhatsApp & Telegram",
+        pkg1Feat3: "Ideal for e-commerce stores and international outreach",
+        pkg2Title: "European & International Business Numbers",
+        pkg2Desc: "Expand your business footprint across Europe and global markets with official numbers from the UK, Germany, France, Netherlands, and more.",
+        pkg2Feat1: "High-stability European numbers for businesses",
+        pkg2Feat2: "Wide selection including (+44, +49, +33, +31) & more",
+        pkg2Feat3: "Total privacy protection with direct, fast activation",
+        pkg3Title: "Arab & Gulf Regional Virtual Numbers",
+        pkg3Desc: "Build immediate trust with customers across the Gulf and Middle East using regional WhatsApp Business numbers that boost brand credibility.",
+        pkg3Feat1: "Coverage across Gulf & Arab countries based on availability",
+        pkg3Feat2: "Higher customer response rate and local trust",
+        pkg3Feat3: "Live step-by-step technical assistance until activated",
+        pkg4Title: "VIP Business & Enterprise Solutions",
+        pkg4Desc: "All-in-one solutions for enterprises and online stores including premium VIP numbers, business profile guidance, and advanced security tips.",
+        pkg4Feat1: "Exclusive VIP numbers tailored for commercial brands",
+        pkg4Feat2: "Guidance on WhatsApp Business profile & auto-replies",
+        pkg4Feat3: "Priority VIP support & 100% instant refund guarantee",
+        priceLabel: "Dynamic Country Pricing",
+        currencyBadge: "USD $ / SYP",
+        inquireBtn: "Inquire About Price",
+        explorerTag: "Worldwide Coverage",
+        explorerTitle: "Available Countries & Dialing Prefixes",
+        explorerDesc: "Search by country name or dialing code and click 'Inquire About Price' for an instant quote on WhatsApp.",
+        searchPlaceholder: "Search country or prefix (+1, +44...)",
+        filterAll: "All",
+        filterAmericas: "USA & Americas",
+        filterEurope: "Europe",
+        filterArab: "Arab Countries",
+        filterGlobal: "Other Regions",
+        otherCountryTitle: "Looking for a country not listed above?",
+        otherCountryDesc: "We cover over 100 countries worldwide! Message us the country name and we will check live availability and pricing immediately.",
+        otherCountryBtn: "Request Custom Country",
+        stepsTag: "Fast & Seamless",
+        stepsTitle: "How to Get & Activate Your Number in 3 Steps",
+        step1Title: "Choose Country & Inquire Price",
+        step1Desc: "Message us on WhatsApp with your desired country and platform. We will quote the live price in USD or equivalent SYP immediately.",
+        step2Title: "Complete Payment & Number Setup",
+        step2Desc: "Once confirmed and payment proof is received, our team provisions your dedicated virtual number within moments.",
+        step3Title: "Receive OTP & Instant Activation",
+        step3Desc: "Enter the number in WhatsApp Business and receive your OTP code live, along with Two-Step Verification setup guidance.",
+        policyTag: "Transparency & Trust",
+        policyTitle: "Guarantee, Refund & Currency Policy",
+        guarTitle: "100% Instant Guarantee & Refund",
+        guarDesc: "At ROZ A&A, we stand behind our service with complete integrity. If any technical error occurs from our side during activation or the OTP fails due to an issue on our end, you receive a 100% immediate full refund or instant replacement.",
+        guarNote: "Your purchase is fully protected — direct support until activation succeeds.",
+        currTitle: "Pricing & Accepted Currencies Policy",
+        currDesc: "Virtual number prices vary depending on the country and platform. Payments are accepted exclusively in US Dollars (USD) or Syrian Pounds (SYP) aligned with the prevailing parallel (black-market) exchange rate at the exact time of order, determined exclusively by the service provider.",
+        currUsd: "US Dollar (USD $)",
+        currSyp: "Syrian Pound (SYP at live order exchange rate)",
+        faqTag: "Clear Answers",
+        faqTitle: "Frequently Asked Questions",
+        faq1Q: "Why are fixed prices not displayed on the website?",
+        faq1A: "Virtual number rates fluctuate dynamically based on country, package type, and real-time global carrier availability. Using 'Inquire About Price' ensures you receive the most accurate live rate at the moment you order.",
+        faq2Q: "Which currencies are accepted for payment?",
+        faq2A: "We accept payments exclusively in US Dollars (USD) or Syrian Pounds (SYP) calculated according to the parallel (black-market) exchange rate at the time of order, as determined exclusively by the service provider.",
+        faq3Q: "What happens if the verification code doesn't arrive or an error occurs?",
+        faq3A: "We offer a 100% instant refund guarantee if any error occurs on our side, or we can immediately replace the number with a working one based on your preference.",
+        faq4Q: "Do these numbers work with WhatsApp Business?",
+        faq4A: "Yes, absolutely. All our numbers are ready for WhatsApp Business and standard WhatsApp, as well as various other digital platforms upon request.",
+        footerDesc: "Specialized in providing international virtual numbers and instant WhatsApp Business activation for clients worldwide with speed, privacy, and reliability.",
+        footerLinksTitle: "Quick Links",
+        footerContactTitle: "Contact Information",
+        locationText: "Amman, Jordan",
+        footerShowcaseNote: "Showcase website for service browsing & direct inquiries",
+        floatingWa: "Inquire Now",
+        cardAvail: "Ready to Activate",
+        noResults: "No matching country found. You can request it directly via WhatsApp.",
+        copiedMsg: "Email address copied to clipboard!"
+      }
+    };
+
+    // Render Countries Grid based on active filter & search query
+    function renderCountries() {
+      const grid = document.getElementById('countries-grid');
+      const searchVal = document.getElementById('country-search').value.trim().toLowerCase();
+      const t = translations[currentLang];
+
+      const filtered = countriesData.filter(item => {
+        const matchesRegion = currentRegion === 'all' || item.region === currentRegion;
+        const matchesSearch =
+          item.nameAr.toLowerCase().includes(searchVal) ||
+          item.nameEn.toLowerCase().includes(searchVal) ||
+          item.code.toLowerCase().includes(searchVal);
+        return matchesRegion && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-slate-400 text-sm">
+            ${t.noResults}
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(country => {
+        const displayName = currentLang === 'ar' ? country.nameAr : country.nameEn;
+        const queryLabel = `${country.nameEn} (${country.code})`;
+        return `
+          <div class="glass-card rounded-2xl p-4 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-2xl shrink-0">${country.flag}</span>
+                <div class="truncate">
+                  <h4 class="text-sm font-bold text-white truncate">${displayName}</h4>
+                  <span class="text-[11px] text-emerald-400 font-semibold">${t.cardAvail}</span>
+                </div>
+              </div>
+              <span class="font-english px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-xs font-extrabold text-cyan-300 shrink-0" dir="ltr">
+                ${country.code}
+              </span>
+            </div>
+            <button type="button" onclick="inquireWhatsApp('${queryLabel}')"
+              class="w-full py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 border border-emerald-500/30 text-xs font-extrabold transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>${t.inquireBtn}</span>
+              <span class="font-english opacity-80">(USD / SYP)</span>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Direct WhatsApp Inquiry Handler with Pre-filled Bilingual Message
+    function inquireWhatsApp(itemLabel) {
+      const message = currentLang === 'ar'
+        ? `مرحباً ROZ A&A 👋، أرغب بالاستفسار عن السعر والتوافر لخدمة: ${itemLabel}`
+        : `Hello ROZ A&A 👋, I would like to inquire about the price and availability for: ${itemLabel}`;
+
+      const fullUrl = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
+      window.open(fullUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // Apply Language Switch (AR <-> EN)
+    function setLanguage(lang) {
+      currentLang = lang;
+      const htmlEl = document.documentElement;
+      htmlEl.lang = lang;
+      htmlEl.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+      // Update Toggle Button Label
+      document.getElementById('lang-label').textContent = lang === 'ar' ? 'English' : 'العربية';
+
+      // Update all elements with data-i18n attribute
+      const t = translations[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) {
+          el.textContent = t[key];
+        }
+      });
+
+      // Update Search Placeholder
+      document.getElementById('country-search').placeholder = t.searchPlaceholder;
+
+      // Re-render Countries Grid in selected language
+      renderCountries();
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(buttonEl) {
+      const answer = buttonEl.nextElementSibling;
+      const icon = buttonEl.querySelector('svg');
+      const isHidden = answer.classList.contains('hidden');
+
+      // Close other open FAQs for clean layout
+      document.querySelectorAll('.faq-answer').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faq-container button svg').forEach(svg => svg.classList.remove('rotate-180'));
+
+      if (isHidden) {
+        answer.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+      }
+    }
+
+    // Copy Email using document.execCommand('copy') + Show Toast Notification
+    function copyEmail() {
+      const email = "roz.aa.support@gmail.com";
+      const tempInput = document.createElement("input");
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast(translations[currentLang].copiedMsg);
+      } catch (err) {
+        showToast(email);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast Display Helper
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    // Event Listeners Setup
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial Countries Render
+      renderCountries();
+
+      // Language Toggle Click
+      document.getElementById('lang-toggle').addEventListener('click', () => {
+        setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // Search Input Listener
+      document.getElementById('country-search').addEventListener('input', renderCountries);
+
+      // Region Filter Buttons Listener
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.region-btn').forEach(b => {
+            b.classList.remove('bg-emerald-500', 'text-slate-950');
+            b.classList.add('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+          });
+          btn.classList.remove('bg-slate-800/80', 'text-slate-300', 'border', 'border-slate-700');
+          btn.classList.add('bg-emerald-500', 'text-slate-950');
+
+          currentRegion = btn.getAttribute('data-region');
+          renderCountries();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
